@@ -77,10 +77,10 @@ Production-ready multi-channel communication system for a veterinary clinic. Pro
 │   │   ├── manager.py          # Redis conversation memory
 │   │   └── conversation_memory.py
 │   └── rag_documents/          # Knowledge base (4 documents)
-│       ├── protocolos_emergencia.txt
-│       ├── precios_servicios.txt
-│       ├── preguntas_frecuentes.txt
-│       └── politicas_clinica.txt
+│       ├── protocolos_emergencia.txt    # Emergency protocols
+│       ├── precios_servicios.txt        # Service prices
+│       ├── preguntas_frecuentes.txt     # FAQs
+│       └── politicas_clinica.txt        # Clinic policies
 ├── frontend/                   # React Dashboard
 │   ├── Dockerfile
 │   ├── package.json
@@ -223,7 +223,7 @@ curl -X POST http://localhost:8080/classify \
   -d '{
     "user_id": "user-001",
     "channel": "telegram",
-    "message": "Mi perro se comio un chocolate hace 20 minutos y esta vomitando",
+    "message": "My dog ate chocolate 20 minutes ago and is vomiting",
     "timestamp": "2026-04-17T10:30:00Z"
   }'
 ```
@@ -231,9 +231,9 @@ curl -X POST http://localhost:8080/classify \
 **Response:**
 ```json
 {
-  "category": "URGENCIA",
+  "category": "URGENCY",
   "priority": "HIGH",
-  "justification": "Posible intoxicacion por chocolate con sintomas activos (vomito). Requiere atencion veterinaria inmediata."
+  "justification": "Possible chocolate intoxication with active symptoms (vomiting). Requires immediate veterinary attention."
 }
 ```
 
@@ -246,7 +246,7 @@ curl -X POST http://localhost:8080/rag \
   -H "Content-Type: application/json" \
   -d '{
     "user_id": "user-001",
-    "message": "Cuanto cuesta la vacunacion para mi cachorro?",
+    "message": "How much does the vaccination for my puppy cost?",
     "channel": "webhook"
   }'
 ```
@@ -254,7 +254,7 @@ curl -X POST http://localhost:8080/rag \
 **Response:**
 ```json
 {
-  "answer": "En la Clinica Veterinaria PetCare, el paquete de vacunacion para cachorros incluye...",
+  "answer": "At PetCare Veterinary Clinic, the puppy vaccination package includes...",
   "sources": ["precios_servicios.txt"],
   "confidence": 0.85
 }
@@ -276,11 +276,11 @@ curl http://localhost:8080/metrics
     "webhook": 7
   },
   "classification_distribution": {
-    "URGENCIA": 5,
-    "AGENDAMIENTO": 12,
-    "CONSULTA": 15,
-    "SEGUIMIENTO": 6,
-    "ADMINISTRATIVA": 4
+    "URGENCY": 5,
+    "SCHEDULING": 12,
+    "CONSULTATION": 15,
+    "FOLLOW_UP": 6,
+    "ADMINISTRATIVE": 4
   },
   "priority_distribution": {
     "HIGH": 5,
@@ -302,7 +302,7 @@ curl -X POST https://vetops.yourdomain.com/webhook/vetops \
   -d '{
     "user_id": "web-form-user",
     "channel": "webhook",
-    "message": "Quiero agendar una cita para castrar a mi gato",
+    "message": "I want to schedule an appointment to neuter my cat",
     "timestamp": "2026-04-17T14:00:00Z"
   }'
 ```
@@ -311,11 +311,11 @@ curl -X POST https://vetops.yourdomain.com/webhook/vetops \
 
 | Category | Description | Action |
 |----------|-------------|--------|
-| URGENCIA | Medical emergencies | Alert sent to vet via Telegram |
-| AGENDAMIENTO | Appointment requests | Stored in Google Sheets |
-| CONSULTA | General questions | Answered via RAG automatically |
-| SEGUIMIENTO | Follow-up messages | Stored and confirmed |
-| ADMINISTRATIVA | Admin/billing queries | Predefined template response |
+| URGENCY | Medical emergencies | Alert sent to vet via Telegram |
+| SCHEDULING | Appointment requests | Stored in Google Sheets |
+| CONSULTATION | General questions | Answered via RAG automatically |
+| FOLLOW_UP | Follow-up messages | Stored and confirmed |
+| ADMINISTRATIVE | Admin/billing queries | Predefined template response |
 
 ## MCP Configuration
 
