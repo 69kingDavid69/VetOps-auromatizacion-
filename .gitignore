@@ -1,0 +1,20 @@
+# Env files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Node modules
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Docker
+.docker/
+
+# Mac
+.DS_Store
