@@ -1,0 +1,149 @@
+version: "3.8"
+
+services:
+  # ============================================
+  # n8n - Workflow Orchestrator
+  # ============================================
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: vetops-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      - N8N_API_KEY=${N8N_API_KEY}
+      - N8N_USER_MANAGEMENT_JWT_SECRET=vetops-jwt-secret-12345
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_SECURE_COOKIE=false
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL}
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL}
+      - GENERIC_TIMEZONE=America/Mexico_City
+      - N8N_USER_FOLDER=/home/node/.n8n
+      - N8N_PUBLIC_API_DISABLED=false
+      - N8N_DISABLE_PUBLIC_PAGE=true
+      - N8N_USER_MANAGEMENT_DISABLED=false
+      - N8N_SKIP_WEBHOOK_DEREGISTRATION=true
+      - N8N_USER_EMAIL=admin@vetops.local
+      - N8N_USER_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      - N8N_USER_FIRST_NAME=Admin
+      - N8N_USER_LAST_NAME=User
+      - N8N_USER_IS_OWNER=true
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_VET_CHAT_ID=${TELEGRAM_VET_CHAT_ID}
+      - GOOGLE_SHEETS_DOC_ID=${GOOGLE_SHEETS_ID}
+      - N8N_ALLOW_ENVIRONMENT_ACCESS=true
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+    volumes:
+      - ./data/n8n:/home/node/.n8n
+      - ../n8n:/home/node/n8n-workflows
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "ai-service:host-gateway"
+    networks:
+      - vetops-network
+    depends_on:
+      # - ai-service  # Temporarily disabled
+      - redis
+
+  # ============================================
+  # AI Microservice - FastAPI + LangChain
+  # ============================================
+  ai-service:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: vetops-ai-service
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL}
+      - REDIS_URL=${REDIS_URL}
+      - CHROMA_HOST=${CHROMA_HOST}
+      - CHROMA_PORT=${CHROMA_PORT}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_VET_CHAT_ID=${TELEGRAM_VET_CHAT_ID}
+    volumes:
+      - ../backend/rag_documents:/app/rag_documents
+      - chroma_data:/app/chroma_persist
+    networks:
+      - vetops-network
+    depends_on:
+      - redis
+      - chromadb
+
+  # ============================================
+  # ChromaDB - Vector Database
+  # ============================================
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: vetops-chromadb
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    networks:
+      - vetops-network
+
+  # ============================================
+  # Redis - Memory Store
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: vetops-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - vetops-network
+
+  # ============================================
+  # Cloudflare Tunnel
+  # ============================================
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: vetops-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://n8n:5678
+    networks:
+      - vetops-network
+    depends_on:
+      - n8n
+
+  # ============================================
+  # Frontend - React Dashboard
+  # ============================================
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: vetops-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    networks:
+      - vetops-network
+
+volumes:
+  chroma_data:
+  redis_data:
+
+networks:
+  vetops-network:
+    driver: bridge

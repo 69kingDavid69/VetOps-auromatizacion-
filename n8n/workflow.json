@@ -1,0 +1,761 @@
+{
+  "updatedAt": "2026-04-21T12:48:06.667Z",
+  "createdAt": "2026-04-20T02:56:52.252Z",
+  "id": "vetops-wf-v2",
+  "name": "VetOps - Intelligent Operations Center",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vetops",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        600
+      ],
+      "webhookId": "vetops-webhook-id",
+      "id": "1c42b729-6270-436b-8195-ea1c9a9c53b6"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize inbound payloads (generic webhook + Telegram webhook updates)\nconst rawInput = $input.first().json;\nconst body = rawInput.body || rawInput;\n\nconst telegramMessage = body.message || body.edited_message || body.channel_post;\nif (telegramMessage && (telegramMessage.chat || telegramMessage.from)) {\n  const chat = telegramMessage.chat || {};\n  const from = telegramMessage.from || {};\n  const unixSeconds = telegramMessage.date || Math.floor(Date.now() / 1000);\n\n  return [{\n    json: {\n      user_id: String(from.id || chat.id || 'unknown'),\n      channel: 'telegram',\n      message: telegramMessage.text || telegramMessage.caption || '',\n      timestamp: new Date(unixSeconds * 1000).toISOString()\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    user_id: String(body.user_id || body.email || body.phone || 'web-anonymous'),\n    channel: 'webhook',\n    message: body.message || body.description || body.text || '',\n    timestamp: body.timestamp || new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Normalize Webhook",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        600
+      ],
+      "id": "2e77cb7c-29b7-44c7-acfe-c468bcbffdea"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8080/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ user_id: $json.user_id, channel: $json.channel, message: $json.message, timestamp: $json.timestamp }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "name": "Classify Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        820,
+        600
+      ],
+      "id": "fcbf1d41-4b7e-4ebd-8ba1-3ebdd226a75d"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "URGENCIA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "URGENCIA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "AGENDAMIENTO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "AGENDAMIENTO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "CONSULTA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CONSULTA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "SEGUIMIENTO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SEGUIMIENTO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "ADMINISTRATIVA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ADMINISTRATIVA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Classification Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1100,
+        600
+      ],
+      "id": "2f0ae204-21db-4ea3-8e27-4aa6b0eed7df"
+    },
+    {
+      "parameters": {
+        "chatId": "8287782081",
+        "text": "=🚨 URGENCIA VETERINARIA 🚨\n\nPaciente/Cliente: {{ $json.user_id }}\nCanal: {{ $json.channel }}\nMensaje: {{ $json.message }}\nTimestamp: {{ $json.timestamp }}\nConfianza: {{ $json.confidence || 'N/A' }}\n\nRequiere atencion inmediata.",
+        "additionalFields": {}
+      },
+      "name": "URGENCIA - Alert Vet",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1420,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "SJRrl0fO3WadubyO",
+          "name": "Telegram Bot VetOps"
+        }
+      },
+      "id": "bb18c98a-3d16-4dd9-b542-c98edd64056f",
+      "webhookId": "9c65aa04-a273-45f2-a928-24cf201cb769"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1vUV1wdhO635ZWwAhUrDSOttrep5VlJRfgrypCHKCxOw",
+          "cachedResultName": "VetOps Citas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vUV1wdhO635ZWwAhUrDSOttrep5VlJRfgrypCHKCxOw/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Citas"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id ": "={{ $json.user_id }}",
+            "channel ": "={{ $json.channel }}",
+            "message": "={{ $json.message }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "category": "AGENDAMIENTO",
+            "status": "pendiente"
+          },
+          "schema": [
+            {
+              "id": "user_id "
+            },
+            {
+              "id": "channel "
+            },
+            {
+              "id": "message"
+            },
+            {
+              "id": "timestamp"
+            },
+            {
+              "id": "category"
+            },
+            {
+              "id": "status"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "AGENDAMIENTO - Save to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        460
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qZ7VXmrzWPoJuZit",
+          "name": "Google Sheets VetOps"
+        }
+      },
+      "id": "942e9545-ee1b-45a6-a768-1608c3d5e7bf",
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8080/rag",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ user_id: $json.user_id, channel: $json.channel, message: $json.message, timestamp: $json.timestamp }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "CONSULTA - RAG Query",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        720
+      ],
+      "id": "5a95addf-8381-41fb-8d08-556113c0369c"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Store follow-up record and prepare confirmation\nconst input = $input.first().json;\n\nconst followUp = {\n  id: `seg-${Date.now()}`,\n  user_id: input.user_id,\n  channel: input.channel,\n  original_message: input.message,\n  category: 'SEGUIMIENTO',\n  status: 'activo',\n  created_at: new Date().toISOString(),\n  next_check: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()\n};\n\nconst response = {\n  ...input,\n  follow_up: followUp,\n  response_text: `Seguimiento registrado correctamente (ID: ${followUp.id}). Realizaremos seguimiento de su caso. Proximo contacto programado: ${followUp.next_check.split('T')[0]}.`\n};\n\nreturn [{ json: response }];"
+      },
+      "name": "SEGUIMIENTO - Store & Confirm",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        960
+      ],
+      "id": "246e9ac6-f7cf-4e45-8393-0e6591ae6041"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Predefined administrative responses\nconst input = $input.first().json;\nconst message = (input.message || '').toLowerCase();\n\nconst templates = {\n  horario: 'Nuestro horario de atencion es: Lunes a Viernes 8:00-20:00, Sabados 9:00-14:00. Domingos y festivos cerrado (salvo urgencias).',\n  precio: 'Puede consultar nuestra lista de precios actualizada en nuestra pagina web o solicitar un presupuesto personalizado llamando al +34 600 123 456.',\n  ubicacion: 'Estamos ubicados en Calle Veterinaria 42, Madrid. Puede encontrarnos facilmente en Google Maps buscando Clinica VetOps.',\n  documentos: 'Para su cita necesitara: cartilla de vacunacion de su mascota, DNI del propietario y, si es primera visita, cualquier historial medico previo.',\n  default: 'Gracias por contactar con la Clinica VetOps. Su consulta administrativa ha sido recibida. Un miembro de nuestro equipo le respondera en el menor tiempo posible. Para urgencias, llame al +34 600 123 456.'\n};\n\nlet responseText = templates.default;\nif (message.includes('horario') || message.includes('hora') || message.includes('abierto')) {\n  responseText = templates.horario;\n} else if (message.includes('precio') || message.includes('costo') || message.includes('tarifa') || message.includes('cuanto')) {\n  responseText = templates.precio;\n} else if (message.includes('donde') || message.includes('direccion') || message.includes('ubicacion') || message.includes('llegar')) {\n  responseText = templates.ubicacion;\n} else if (message.includes('documento') || message.includes('necesito') || message.includes('traer') || message.includes('llevar')) {\n  responseText = templates.documentos;\n}\n\nreturn [{\n  json: {\n    ...input,\n    response_text: responseText,\n    template_used: true\n  }\n}];"
+      },
+      "name": "ADMINISTRATIVA - Template Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        1200
+      ],
+      "id": "d5e3a7d4-2583-4145-937c-f48dec47362d"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare unified response after URGENCIA alert while preserving routing context\nconst alertResult = $input.first().json;\n\nlet context = {};\ntry {\n  const item = $('Merge Context').first();\n  context = item?.json || {};\n} catch (error) {\n  context = {};\n}\n\nreturn [{\n  json: {\n    ...context,\n    alert_result: alertResult,\n    category: context.category || 'URGENCIA',\n    response_text: 'ALERTA DE URGENCIA enviada al veterinario. Se le atendera de inmediato. Por favor acuda a la clinica o llame al +34 600 123 456.'\n  }\n}];"
+      },
+      "name": "URGENCIA - Prepare Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        200
+      ],
+      "id": "5eb89e65-7307-401a-9ca4-fb2b5dbb6ba1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare response after appointment handling and keep routing context\nconst input = $input.first().json;\n\nlet context = {};\ntry {\n  const item = $('Merge Context').first();\n  context = item?.json || {};\n} catch (error) {\n  context = {};\n}\n\nconst hasSheetError = Boolean(input.error);\nconst sheetError = hasSheetError ? String(input.error) : null;\n\nreturn [{\n  json: {\n    user_id: input.user_id || context.user_id || 'unknown',\n    channel: input.channel || context.channel || 'webhook',\n    message: input.message || context.message || '',\n    timestamp: input.timestamp || context.timestamp || new Date().toISOString(),\n    category: context.category || 'AGENDAMIENTO',\n    sheet_write_ok: !hasSheetError,\n    sheet_error: sheetError,\n    response_text: hasSheetError\n      ? 'No pudimos registrar su agendamiento en la hoja en este momento. Nuestro equipo le contactara para confirmar la cita.'\n      : 'Su solicitud de agendamiento ha sido registrada exitosamente. Nos comunicaremos con usted para confirmar la cita. Gracias por confiar en Clinica VetOps.'\n  }\n}];"
+      },
+      "name": "AGENDAMIENTO - Prepare Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        460
+      ],
+      "id": "cb0d3c06-a551-4114-8631-0685a6d14c05"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare response after RAG query while preserving original context\nconst ragOutput = $input.first().json;\n\nfunction readNode(nodeName) {\n  try {\n    const item = $(nodeName).first();\n    return item ? item.json : null;\n  } catch (error) {\n    return null;\n  }\n}\n\nconst context =\n  readNode('Merge Context') ||\n  readNode('Normalize Telegram') ||\n  readNode('Normalize Webhook') ||\n  {};\n\nreturn [{\n  json: {\n    user_id: context.user_id || ragOutput.user_id || 'unknown',\n    channel: context.channel || ragOutput.channel || 'webhook',\n    message: context.message || ragOutput.query || ragOutput.message || '',\n    timestamp: context.timestamp || ragOutput.timestamp || new Date().toISOString(),\n    category: context.category || 'CONSULTA',\n    response_text: ragOutput.answer || ragOutput.response || 'No pudimos encontrar informacion relevante. Por favor contacte la clinica directamente.',\n    sources: ragOutput.sources || [],\n    confidence: ragOutput.confidence || 0\n  }\n}];"
+      },
+      "name": "CONSULTA - Prepare Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        720
+      ],
+      "id": "d364491e-2974-4690-be72-3e55af83b78b"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "webhook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Webhook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Email"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "name": "Response Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2020,
+        600
+      ],
+      "id": "b6aba26d-a736-4d3f-ae05-80b105caeed4"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.user_id }}",
+        "text": "={{ $json.response_text || 'Su solicitud ha sido procesada. Gracias por contactar con la Clinica VetOps.' }}",
+        "additionalFields": {}
+      },
+      "name": "Send Telegram Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2300,
+        400
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "SJRrl0fO3WadubyO",
+          "name": "Telegram Bot VetOps"
+        }
+      },
+      "id": "2cf09155-ec76-4115-ba40-5f969907f6da",
+      "webhookId": "4b4b56fe-0bbc-4337-9996-57f023ae94a0"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, user_id: $json.user_id, channel: $json.channel, category: $json.category || 'processed', response: $json.response_text || $json.answer || 'Su solicitud ha sido procesada.', sources: $json.sources || [], confidence: $json.confidence || null, timestamp: new Date().toISOString() }) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2300,
+        640
+      ],
+      "id": "612a20fa-d605-470a-b172-c959d105ad80"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log email response (email replies would need SMTP setup)\nconst input = $input.first().json;\nconsole.log('Email response for:', input.user_id, '-', input.response_text);\nreturn [{ json: { ...input, email_logged: true } }];"
+      },
+      "name": "Log Email Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        880
+      ],
+      "id": "b1d53f20-8357-4c91-9b7e-16c0fadd3574"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge classification result with original normalized context from any trigger path\nconst classifyResult = $input.first().json;\n\nfunction readNode(nodeName) {\n  try {\n    const item = $(nodeName).first();\n    return item ? item.json : null;\n  } catch (error) {\n    return null;\n  }\n}\n\nconst originalInput =\n  readNode('Normalize Telegram') ||\n  readNode('Normalize Webhook') ||\n  readNode('Normalize Email') ||\n  {};\n\nreturn [{\n  json: {\n    ...originalInput,\n    ...classifyResult\n  }\n}];"
+      },
+      "name": "Merge Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        600
+      ],
+      "id": "50d93e90-f329-4de9-8b66-0d4889c958d3"
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Webhook": {
+      "main": [
+        [
+          {
+            "node": "Classify Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Message": {
+      "main": [
+        [
+          {
+            "node": "Merge Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classification Router": {
+      "main": [
+        [
+          {
+            "node": "URGENCIA - Alert Vet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AGENDAMIENTO - Save to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CONSULTA - RAG Query",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SEGUIMIENTO - Store & Confirm",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ADMINISTRATIVA - Template Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URGENCIA - Alert Vet": {
+      "main": [
+        [
+          {
+            "node": "URGENCIA - Prepare Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URGENCIA - Prepare Response": {
+      "main": [
+        [
+          {
+            "node": "Response Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AGENDAMIENTO - Save to Sheets": {
+      "main": [
+        [
+          {
+            "node": "AGENDAMIENTO - Prepare Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AGENDAMIENTO - Prepare Response": {
+      "main": [
+        [
+          {
+            "node": "Response Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONSULTA - RAG Query": {
+      "main": [
+        [
+          {
+            "node": "CONSULTA - Prepare Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONSULTA - Prepare Response": {
+      "main": [
+        [
+          {
+            "node": "Response Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEGUIMIENTO - Store & Confirm": {
+      "main": [
+        [
+          {
+            "node": "Response Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ADMINISTRATIVA - Template Response": {
+      "main": [
+        [
+          {
+            "node": "Response Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response Router": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Email Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Context": {
+      "main": [
+        [
+          {
+            "node": "Classification Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": {
+    "node:Email Trigger (IMAP)": {}
+  },
+  "meta": null,
+  "pinData": {},
+  "versionId": "293409c2-2aeb-433f-93f4-24f2dfe3665d",
+  "activeVersionId": "9904a797-7ff4-42ec-8bb5-4c316f9128fc",
+  "versionCounter": 91,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-04-20T02:56:52.256Z",
+      "createdAt": "2026-04-20T02:56:52.256Z",
+      "role": "workflow:owner",
+      "workflowId": "vetops-wf-v2",
+      "projectId": "TAd9HrzVIx24F59K",
+      "project": {
+        "updatedAt": "2026-04-20T02:33:10.589Z",
+        "createdAt": "2026-04-19T09:02:22.252Z",
+        "id": "TAd9HrzVIx24F59K",
+        "name": "johan david bravo <davidbb0003@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "d5811fa5-3217-4f06-88b0-86f59e0f5a46"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}

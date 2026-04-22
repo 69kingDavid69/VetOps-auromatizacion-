@@ -1,0 +1,70 @@
+INFO:     Started server process [3425]
+INFO:     Waiting for application startup.
+2026-04-19 03:04:27,253 | INFO     | main | Starting Veterinary Clinic AI Backend...
+2026-04-19 03:04:29,225 | INFO     | sentence_transformers.SentenceTransformer | Use pytorch device_name: mps
+2026-04-19 03:04:29,226 | INFO     | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-04-19 03:04:31,228 | INFO     | rag.rag_service | Loaded RAG document: politicas_clinica.txt
+2026-04-19 03:04:31,230 | INFO     | rag.rag_service | Loaded RAG document: precios_servicios.txt
+2026-04-19 03:04:31,230 | INFO     | rag.rag_service | Loaded RAG document: preguntas_frecuentes.txt
+2026-04-19 03:04:31,230 | INFO     | rag.rag_service | Loaded RAG document: protocolos_emergencia.txt
+2026-04-19 03:04:31,231 | INFO     | rag.rag_service | Split 4 documents into 87 chunks
+2026-04-19 03:04:31,254 | INFO     | chromadb.telemetry.product.posthog | Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2026-04-19 03:04:31,364 | ERROR    | chromadb.telemetry.product.posthog | Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-04-19 03:04:31,366 | ERROR    | chromadb.telemetry.product.posthog | Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-04-19 03:04:32,403 | INFO     | rag.rag_service | ChromaDB initialised with 87 chunks in collection 'vet_clinic_docs'
+2026-04-19 03:04:32,404 | INFO     | main | RAG system initialised successfully
+2026-04-19 03:04:32,404 | INFO     | main | Startup complete
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56621 - "GET /health HTTP/1.1" 200 OK
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-04-19 03:05:04,712 | INFO     | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 03:05:07,697 | INFO     | routers.classify | Classified message from user=test channel=telegram -> URGENCIA / HIGH
+INFO:     127.0.0.1:56623 - "POST /classify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56758 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56758 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56764 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56764 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56859 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56859 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56859 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56876 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56879 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56883 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56886 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56888 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56893 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56896 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56900 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56912 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56940 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56942 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56951 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56995 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57005 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57057 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57286 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57337 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57403 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-04-19 15:10:43,455 | INFO     | main | Shutting down Veterinary Clinic AI Backend
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3425]
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:324: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-3425-a7kdtzem'}
+  warnings.warn(

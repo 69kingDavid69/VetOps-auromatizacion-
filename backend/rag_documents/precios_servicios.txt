@@ -1,0 +1,296 @@
+===============================================================================
+       CLINICA VETERINARIA PETCARE - LISTA DE PRECIOS Y SERVICIOS
+===============================================================================
+
+Documento de referencia para clientes y personal administrativo.
+Precios vigentes a partir de: Enero 2026
+Todos los precios incluyen IVA. Sujetos a cambio sin previo aviso.
+
+===============================================================================
+1. CONSULTAS GENERALES
+===============================================================================
+
+Consulta general (perros y gatos)                          $450.00 MXN
+Consulta de seguimiento (dentro de los 15 dias
+  posteriores a la consulta inicial, mismo padecimiento)   $250.00 MXN
+Consulta de urgencia en horario regular                    $650.00 MXN
+Consulta de emergencia fuera de horario
+  (recargo del 50% sobre consulta de urgencia)             $975.00 MXN
+Consulta con especialista
+  (dermatologia, cardiologia, oftalmologia, etc.)          $800.00 MXN
+Consulta de medicina preventiva
+  (chequeo anual completo)                                 $600.00 MXN
+Certificado de salud para viaje nacional                   $500.00 MXN
+Certificado de salud para viaje internacional              $800.00 MXN
+Consulta a domicilio (dentro del area de cobertura)      $1,200.00 MXN
+
+===============================================================================
+2. PAQUETES DE VACUNACION
+===============================================================================
+
+2.1 Vacunacion para Perros
+-------------------------------------------------------------------------------
+Vacuna Puppy DP (cachorros desde 6 semanas)                $350.00 MXN
+Vacuna Multiple Canina (DHPPi+L)                           $450.00 MXN
+Vacuna Antirrabica                                         $250.00 MXN
+Vacuna Bordetella (tos de las perreras)                    $400.00 MXN
+Vacuna contra Leptospirosis                                $380.00 MXN
+Vacuna contra Influenza Canina                             $420.00 MXN
+
+Paquete Cachorro Completo:
+  Incluye 3 dosis de multiple canina + 1 antirrabica
+  + desparasitacion interna + consulta de valoracion      $1,800.00 MXN
+  (Ahorro de $450 respecto a precio individual)
+
+Paquete Adulto Anual:
+  Incluye refuerzo de multiple canina + antirrabica
+  + desparasitacion interna + consulta preventiva         $1,100.00 MXN
+  (Ahorro de $250 respecto a precio individual)
+
+2.2 Vacunacion para Gatos
+-------------------------------------------------------------------------------
+Vacuna Triple Felina (PRC)                                 $450.00 MXN
+Vacuna Antirrabica                                         $250.00 MXN
+Vacuna contra Leucemia Felina (FeLV)                       $500.00 MXN
+Vacuna contra Inmunodeficiencia Felina (FIV)               $550.00 MXN
+
+Paquete Gatito Completo:
+  Incluye 3 dosis de triple felina + 1 antirrabica
+  + desparasitacion interna + consulta de valoracion      $1,700.00 MXN
+  (Ahorro de $400 respecto a precio individual)
+
+Paquete Adulto Anual Felino:
+  Incluye refuerzo de triple felina + antirrabica
+  + desparasitacion interna + consulta preventiva         $1,000.00 MXN
+  (Ahorro de $200 respecto a precio individual)
+
+===============================================================================
+3. PROCEDIMIENTOS QUIRURGICOS
+===============================================================================
+
+3.1 Esterilizacion
+-------------------------------------------------------------------------------
+Castracion de perro (menos de 10 kg)                     $1,800.00 MXN
+Castracion de perro (10-25 kg)                           $2,200.00 MXN
+Castracion de perro (mas de 25 kg)                       $2,600.00 MXN
+Ovariohisterectomia de perra (menos de 10 kg)            $2,500.00 MXN
+Ovariohisterectomia de perra (10-25 kg)                  $3,000.00 MXN
+Ovariohisterectomia de perra (mas de 25 kg)              $3,500.00 MXN
+Castracion de gato                                       $1,500.00 MXN
+Ovariohisterectomia de gata                              $2,000.00 MXN
+
+Incluye: anestesia general, monitorizacion, medicacion
+postquirurgica para 5 dias, collar isabelino y revision
+de puntos a los 10 dias.
+
+3.2 Cirugia Dental
+-------------------------------------------------------------------------------
+Limpieza dental con ultrasonido
+  (incluye anestesia y radiografias dentales)            $2,500.00 MXN
+Extraccion dental simple (por pieza)                       $500.00 MXN
+Extraccion dental quirurgica (por pieza)                   $800.00 MXN
+Cirugia oral compleja (tumores, fracturas mandibulares)  Desde $5,000.00 MXN
+  (presupuesto tras valoracion)
+
+3.3 Cirugia Ortopedica
+-------------------------------------------------------------------------------
+Reparacion de fractura simple con fijacion interna       Desde $8,000.00 MXN
+Reparacion de fractura compleja                         Desde $15,000.00 MXN
+Cirugia de ligamento cruzado (TPLO)                     Desde $18,000.00 MXN
+Cirugia de luxacion patelar                             Desde $12,000.00 MXN
+Amputacion de extremidad                                Desde $6,000.00 MXN
+Reseccion de cabeza femoral                             Desde $10,000.00 MXN
+
+Nota: Los precios de cirugia ortopedica son aproximados y dependen del
+tamano del paciente, complejidad del caso y materiales necesarios. Se
+proporcionara un presupuesto detallado tras la valoracion prequirurgica.
+
+3.4 Otras Cirugias
+-------------------------------------------------------------------------------
+Cesarea                                                 Desde $5,000.00 MXN
+Remocion de cuerpo extrano gastrointestinal             Desde $6,000.00 MXN
+Esplenectomia                                           Desde $7,000.00 MXN
+Cistotomia (calculo vesical)                            Desde $5,500.00 MXN
+Remocion de masa/tumor (biopsia incluida)               Desde $3,500.00 MXN
+Cirugia de entropion/ectropion                          Desde $4,000.00 MXN
+
+===============================================================================
+4. LABORATORIO Y DIAGNOSTICO POR IMAGEN
+===============================================================================
+
+4.1 Analisis de Sangre
+-------------------------------------------------------------------------------
+Hemograma completo (CBC)                                   $450.00 MXN
+Quimica sanguinea basica (6 parametros)                    $550.00 MXN
+Quimica sanguinea completa (12 parametros)                 $850.00 MXN
+Perfil hepatico                                            $650.00 MXN
+Perfil renal                                               $600.00 MXN
+Perfil tiroideo (T4 total y T4 libre)                      $700.00 MXN
+Prueba de Cushing (estimulacion con ACTH)                $1,200.00 MXN
+Panel prequirurgico
+  (hemograma + quimica basica + coagulacion)             $1,100.00 MXN
+Test rapido de parvovirus                                  $400.00 MXN
+Test rapido FIV/FeLV (gatos)                               $500.00 MXN
+Test rapido de Ehrlichia/Anaplasma                         $450.00 MXN
+Test 4DX (Heartworm, Ehrlichia, Anaplasma, Lyme)           $650.00 MXN
+Gasometria arterial                                        $500.00 MXN
+
+4.2 Urinalisis y Coprologicos
+-------------------------------------------------------------------------------
+Urinalisis completo                                        $350.00 MXN
+Urocultivo con antibiograma                                $800.00 MXN
+Relacion proteina/creatinina urinaria                      $400.00 MXN
+Examen coproparasitoscopico                                $250.00 MXN
+Coprologico completo                                       $350.00 MXN
+
+4.3 Diagnostico por Imagen
+-------------------------------------------------------------------------------
+Radiografia digital (una vista)                            $500.00 MXN
+Radiografia digital (dos vistas)                           $800.00 MXN
+Radiografia digital (tres o mas vistas)                  $1,000.00 MXN
+Ecografia abdominal completa                             $1,200.00 MXN
+Ecografia abdominal focalizada                             $800.00 MXN
+Ecocardiografia                                          $1,500.00 MXN
+Electrocardiograma (ECG)                                   $600.00 MXN
+Endoscopia diagnostica                                   $3,500.00 MXN
+Tomografia computarizada (TAC)                    Desde  $8,000.00 MXN
+  (requiere anestesia general, no incluida)
+
+4.4 Otros Estudios
+-------------------------------------------------------------------------------
+Citologia (aspirado con aguja fina)                        $500.00 MXN
+Histopatologia (biopsia)                                 $1,200.00 MXN
+Cultivo bacteriologico con antibiograma                    $900.00 MXN
+Dermatofito (cultivo fungico)                              $600.00 MXN
+Raspado cutaneo                                            $300.00 MXN
+
+===============================================================================
+5. SERVICIOS DE ESTETICA Y GROOMING
+===============================================================================
+
+Bano y secado - Perro pequeno (hasta 10 kg)                $350.00 MXN
+Bano y secado - Perro mediano (10-25 kg)                   $500.00 MXN
+Bano y secado - Perro grande (mas de 25 kg)                $700.00 MXN
+Bano medicado (dermatologico)                    Desde     $500.00 MXN
+Corte de pelo completo - Perro pequeno                     $500.00 MXN
+Corte de pelo completo - Perro mediano                     $700.00 MXN
+Corte de pelo completo - Perro grande                      $900.00 MXN
+Corte de unas                                              $150.00 MXN
+Limpieza de oidos                                          $200.00 MXN
+Vaciado de glandulas anales                                $250.00 MXN
+Bano para gatos (incluye secado)                           $600.00 MXN
+
+Paquete Completo de Grooming:
+  Incluye bano, corte, unas, oidos y glandulas anales
+  Perro pequeno:                                           $750.00 MXN
+  Perro mediano:                                         $1,000.00 MXN
+  Perro grande:                                          $1,300.00 MXN
+
+===============================================================================
+6. HOSPITALIZACION
+===============================================================================
+
+Hospitalizacion basica (jaula con monitoreo periodico)
+  Perros y gatos pequenos (por dia)                        $800.00 MXN
+  Perros medianos y grandes (por dia)                    $1,200.00 MXN
+
+Hospitalizacion con cuidados intensivos
+  (monitoreo continuo, fluidos IV, oxigeno si aplica)
+  Perros y gatos pequenos (por dia)                      $1,500.00 MXN
+  Perros medianos y grandes (por dia)                    $2,200.00 MXN
+
+Hospitalizacion postquirurgica (primeras 24 horas)
+  Incluida en el costo de cirugia.
+  Dias adicionales a tarifa de hospitalizacion basica.
+
+Nota: Los costos de hospitalizacion no incluyen medicamentos,
+estudios de laboratorio ni procedimientos adicionales que el
+paciente pueda requerir durante su estancia.
+
+===============================================================================
+7. OTROS SERVICIOS
+===============================================================================
+
+Implantacion de microchip (incluye registro)               $600.00 MXN
+Desparasitacion interna (por dosis, segun peso)   Desde    $150.00 MXN
+Desparasitacion externa (pipeta, segun peso)      Desde    $250.00 MXN
+Eutanasia humanitaria (incluye sedacion)          Desde  $1,500.00 MXN
+Cremacion individual con retorno de cenizas       Desde  $3,000.00 MXN
+Cremacion colectiva                               Desde  $1,500.00 MXN
+Consulta de telemedicina (videollamada 20 min)             $350.00 MXN
+Fisioterapia y rehabilitacion (por sesion)                 $600.00 MXN
+Acupuntura veterinaria (por sesion)                        $700.00 MXN
+
+===============================================================================
+8. METODOS DE PAGO Y SEGUROS
+===============================================================================
+
+Metodos de pago aceptados:
+- Efectivo (pesos mexicanos)
+- Tarjetas de debito (Visa, Mastercard)
+- Tarjetas de credito (Visa, Mastercard, American Express)
+  - Opcion de meses sin intereses: 3 y 6 MSI en compras mayores a
+    $3,000 MXN con tarjetas participantes.
+- Transferencia bancaria (SPEI) y CoDi
+- Pagos digitales: Mercado Pago
+
+Seguros veterinarios aceptados:
+- MascotaSegura MX
+- PetPlan Mexico
+- Bupa Mascotas
+- Mapfre Proteccion Animal
+Si su aseguradora no aparece en la lista, consultenos; trabajamos
+continuamente para ampliar nuestras alianzas.
+
+Politica de pago:
+- Las consultas y servicios ambulatorios se liquidan al momento de la
+  atencion.
+- Los procedimientos quirurgicos requieren un anticipo del 50% al
+  momento de programar la cirugia y el saldo restante antes del alta.
+- La hospitalizacion se factura diariamente; se requiere un deposito
+  inicial equivalente a 2 dias de estancia estimada.
+
+===============================================================================
+9. PROGRAMAS DE DESCUENTO
+===============================================================================
+
+9.1 Descuento Multi-Mascota
+-------------------------------------------------------------------------------
+Si tiene dos o mas mascotas registradas en nuestra clinica:
+- 10% de descuento en consultas generales a partir de la segunda mascota.
+- 15% de descuento en paquetes de vacunacion para la segunda mascota y
+  posteriores.
+- 5% de descuento en procedimientos quirurgicos para la segunda mascota y
+  posteriores (no acumulable con otras promociones).
+
+9.2 Programa Mascota Senior
+-------------------------------------------------------------------------------
+Para mascotas mayores de 7 anos (perros de raza grande) o mayores de 10
+anos (perros de raza pequena y gatos):
+- 15% de descuento en chequeos anuales de medicina preventiva.
+- 10% de descuento en estudios de laboratorio de control.
+- Paquete Senior Semestral: consulta + hemograma + quimica completa +
+  urinalisis + radiografia de torax por $2,800.00 MXN
+  (valor regular: $3,600.00 MXN).
+
+9.3 Plan de Bienestar PetCare
+-------------------------------------------------------------------------------
+Plan mensual que incluye consultas preventivas, vacunas y descuentos:
+- Plan Cachorro/Gatito (hasta 1 ano): $450.00 MXN/mes
+- Plan Adulto: $350.00 MXN/mes
+- Plan Senior: $500.00 MXN/mes
+Consulte en recepcion los beneficios detallados de cada plan.
+
+9.4 Programa de Referidos
+-------------------------------------------------------------------------------
+Al referir un nuevo cliente que registre a su mascota y realice su primera
+consulta, tanto el cliente referido como usted recibiran un descuento del
+20% en su proxima consulta general.
+
+===============================================================================
+NOTA: Los precios aqui listados son orientativos. Algunos procedimientos
+pueden variar segun la complejidad del caso, el tamano del paciente y los
+materiales requeridos. Siempre se proporcionara un presupuesto detallado
+antes de cualquier procedimiento.
+===============================================================================
+Clinica Veterinaria PetCare - Cuidamos a quienes mas quieres.

@@ -1,0 +1,299 @@
+===============================================================================
+       CLINICA VETERINARIA PETCARE - PROTOCOLOS DE EMERGENCIA
+===============================================================================
+
+Documento interno y de referencia para propietarios de mascotas.
+Ultima actualizacion: Abril 2026
+
+===============================================================================
+1. TIPOS DE EMERGENCIAS VETERINARIAS
+===============================================================================
+
+1.1 Intoxicacion o Envenenamiento
+-------------------------------------------------------------------------------
+Senales de alerta:
+- Vomitos repetidos, diarrea, salivacion excesiva
+- Temblores musculares, convulsiones
+- Pupilas dilatadas o contraidas de forma anormal
+- Dificultad para caminar, desorientacion
+- Encías palidas, azuladas o amarillentas
+
+Sustancias comunes peligrosas:
+- Chocolate, uvas, pasas, xilitol (edulcorante artificial)
+- Medicamentos humanos (ibuprofeno, paracetamol, antidepresivos)
+- Productos de limpieza, anticongelante, rodenticidas
+- Plantas toxicas: lirio, azalea, adelfa, dieffenbachia
+- Insecticidas y fertilizantes
+
+Accion inmediata del propietario:
+- NO provoque el vomito a menos que el veterinario lo indique expresamente.
+- Retire la sustancia del alcance de la mascota.
+- Si es posible, identifique el toxico y la cantidad ingerida.
+- Traiga el envase o muestra de la sustancia al acudir a la clinica.
+- Llame de inmediato al 555-VET-EMER.
+
+1.2 Traumatismos
+-------------------------------------------------------------------------------
+Senales de alerta:
+- Cojera severa, incapacidad para apoyar una extremidad
+- Deformidad visible en huesos o articulaciones
+- Heridas abiertas con o sin sangrado
+- Abdomen hinchado y doloroso tras un golpe
+- Perdida de consciencia tras impacto
+
+Causas frecuentes:
+- Atropellos por vehiculos
+- Caidas desde alturas (sindrome del gato paracaidista)
+- Peleas con otros animales
+- Golpes accidentales
+
+Accion inmediata del propietario:
+- Mantenga la calma y acerquese al animal con cuidado; un animal herido
+  puede morder por dolor.
+- No intente alinear fracturas ni manipular huesos expuestos.
+- Cubra heridas abiertas con un pano limpio y aplique presion suave si
+  hay sangrado activo.
+- Traslade al animal sobre una superficie rigida si sospecha lesion de
+  columna.
+- Acuda de inmediato a la clinica o llame al 555-VET-EMER.
+
+1.3 Dificultad Respiratoria
+-------------------------------------------------------------------------------
+Senales de alerta:
+- Respiracion rapida, superficial o con esfuerzo visible
+- Ruidos respiratorios anormales (silbidos, estridores)
+- Encias y lengua azuladas (cianosis)
+- Postura con cuello extendido y codos separados del cuerpo
+- Respiracion con la boca abierta en gatos (siempre es una emergencia)
+
+Causas posibles:
+- Obstruccion de vias aereas por cuerpo extrano
+- Edema pulmonar, derrame pleural
+- Asma felina, colapso traqueal
+- Reaccion alergica severa (anafilaxia)
+- Golpe de calor
+
+Accion inmediata del propietario:
+- No introduzca los dedos en la boca del animal a menos que pueda ver
+  claramente el objeto obstruyendo.
+- Mantenga al animal en un ambiente fresco y ventilado.
+- Evite el estres: no lo sujete con fuerza ni lo envuelva.
+- Traslade a la clinica con la mayor rapidez posible.
+- Llame al 555-VET-EMER para que el equipo se prepare.
+
+1.4 Convulsiones
+-------------------------------------------------------------------------------
+Senales de alerta:
+- Movimientos involuntarios ritmicos de las extremidades
+- Rigidez corporal, perdida de consciencia
+- Salivacion excesiva, miccion o defecacion involuntaria
+- Vocalizaciones involuntarias
+- Episodios que duran mas de 3 minutos (status epilepticus)
+
+Accion inmediata del propietario:
+- NO sujete al animal ni intente abrir su boca.
+- Retire objetos cercanos que puedan causar lesiones.
+- Coloque al animal en el suelo en un area segura y acolchada si es
+  posible.
+- Registre la duracion del episodio y grabe un video si puede.
+- Si la convulsion dura mas de 3 minutos, traslade de inmediato.
+- Llame al 555-VET-EMER.
+
+1.5 Hemorragia
+-------------------------------------------------------------------------------
+Senales de alerta:
+- Sangrado externo abundante que no se detiene con presion
+- Sangre en orina, heces, vomito o secreciones nasales
+- Encias palidas o blancas
+- Debilidad, colapso, frecuencia cardiaca elevada
+- Abdomen distendido (posible hemorragia interna)
+
+Accion inmediata del propietario:
+- Aplique presion directa sobre la herida con un pano limpio.
+- No retire el pano si se empapa; coloque otro encima.
+- Eleve la zona afectada si es posible.
+- NO aplique torniquetes a menos que sea absolutamente necesario y sepa
+  como hacerlo.
+- Traslade al animal con urgencia al 555-VET-EMER.
+
+===============================================================================
+2. NIVELES DE TRIAGE Y TIEMPOS DE RESPUESTA
+===============================================================================
+
+En Clinica Veterinaria PetCare utilizamos un sistema de triage con cuatro
+niveles para priorizar la atencion segun la gravedad del caso:
+
+Nivel 1 - CRITICO (Atencion inmediata, 0 minutos de espera)
+-------------------------------------------------------------------------------
+- Paro cardiorrespiratorio
+- Hemorragia severa no controlada
+- Dificultad respiratoria grave con cianosis
+- Status epilepticus (convulsiones continuas > 3 minutos)
+- Shock (colapso, encias blancas, extremidades frias)
+- Obstruccion completa de vias aereas
+- Dilatacion-torsion gastrica (abdomen hinchado, intentos de vomito
+  sin exito en razas grandes)
+
+Nivel 2 - URGENTE (Atencion en menos de 15 minutos)
+-------------------------------------------------------------------------------
+- Fracturas abiertas o con compromiso vascular
+- Intoxicaciones recientes (menos de 2 horas)
+- Heridas profundas con sangrado moderado
+- Dificultad respiratoria moderada
+- Distocia (parto complicado)
+- Traumatismo craneoencefalico con consciencia alterada
+- Obstruccion urinaria (especialmente en gatos machos)
+
+Nivel 3 - SEMI-URGENTE (Atencion en menos de 60 minutos)
+-------------------------------------------------------------------------------
+- Vomitos o diarrea persistentes con deshidratacion
+- Cojera aguda severa sin fractura evidente
+- Heridas que requieren sutura pero sin sangrado activo
+- Fiebre alta (mayor a 40.5 grados C)
+- Reacciones alergicas leves a moderadas
+- Dolor abdominal agudo
+
+Nivel 4 - NO URGENTE (Atencion programada o espera estandar)
+-------------------------------------------------------------------------------
+- Consultas de control o seguimiento
+- Problemas dermatologicos cronicos
+- Otitis sin dolor severo
+- Vacunaciones y desparasitaciones
+- Revision de puntos postquirurgicos
+
+===============================================================================
+3. PRIMEROS AUXILIOS PARA PROPIETARIOS
+===============================================================================
+
+3.1 Botiquin basico recomendado para mascotas
+-------------------------------------------------------------------------------
+- Gasas esteriles y vendas elasticas
+- Solucion salina fisiologica para lavado de heridas
+- Guantes de latex desechables
+- Termometro rectal digital
+- Tijeras de punta roma
+- Pinzas
+- Bozal de emergencia o cinta para improvisar uno
+- Manta termica o toalla grande
+- Jeringa sin aguja para administrar liquidos orales
+- Numeros de emergencia: 555-VET-EMER
+
+3.2 Como tomar los signos vitales de su mascota
+-------------------------------------------------------------------------------
+Frecuencia cardiaca normal:
+- Perros: 60-140 latidos/minuto (razas pequenas hasta 180)
+- Gatos: 140-220 latidos/minuto
+Metodo: Palpe el pulso en la arteria femoral (parte interna del muslo).
+
+Frecuencia respiratoria normal:
+- Perros: 10-30 respiraciones/minuto
+- Gatos: 20-42 respiraciones/minuto
+Metodo: Observe el movimiento del torax durante 15 segundos y multiplique
+por cuatro.
+
+Temperatura corporal normal:
+- Perros: 38.0 - 39.2 grados C
+- Gatos: 38.1 - 39.2 grados C
+Metodo: Termometro rectal con lubricante. Introduzca 2-3 cm suavemente.
+
+Color de encias:
+- Normal: rosa palido a rosa fuerte
+- Palidas/blancas: posible anemia o shock
+- Azuladas: falta de oxigeno
+- Amarillentas: posible problema hepatico
+- Tiempo de relleno capilar: presione la encia y suelte; debe volver a
+  rosa en menos de 2 segundos.
+
+===============================================================================
+4. CUANDO ACUDIR DE INMEDIATO VS. LLAMAR PRIMERO
+===============================================================================
+
+ACUDA DE INMEDIATO sin llamar previamente si:
+-------------------------------------------------------------------------------
+- El animal no respira o respira con extrema dificultad
+- Hay hemorragia abundante que no se controla
+- Hay perdida de consciencia
+- Sospecha de intoxicacion con sustancia conocida
+- El animal ha sido atropellado
+- Hay convulsiones que duran mas de 3 minutos
+- El abdomen esta extremadamente hinchado y el animal intenta vomitar
+  sin exito (posible torsion gastrica)
+
+LLAME PRIMERO al 555-VET-EMER si:
+-------------------------------------------------------------------------------
+- Ha ingerido un objeto extrano pero esta estable
+- Presenta vomitos o diarrea pero esta alerta y activo
+- Tiene una herida que sangra pero la hemorragia se controla con presion
+- Presenta cojera pero puede apoyar la extremidad
+- Tiene una reaccion alergica leve (hinchazon facial sin dificultad
+  respiratoria)
+- No esta seguro de la gravedad de la situacion
+
+Al llamar, tenga lista la siguiente informacion:
+- Especie, raza, edad y peso de su mascota
+- Descripcion del problema y hora de inicio
+- Si ha ingerido algo, que sustancia y cantidad aproximada
+- Cualquier medicamento que su mascota tome actualmente
+- Su ubicacion y tiempo estimado de llegada
+
+===============================================================================
+5. PROCEDIMIENTOS DE EMERGENCIA FUERA DE HORARIO
+===============================================================================
+
+Clinica Veterinaria PetCare ofrece servicio de emergencias las 24 horas,
+los 365 dias del ano.
+
+Horario regular de la clinica:
+- Lunes a viernes: 8:00 a 20:00 horas
+- Sabados: 9:00 a 14:00 horas
+- Domingos y festivos: Cerrado para consultas regulares
+
+Procedimiento fuera de horario regular:
+-------------------------------------------------------------------------------
+1. Llame al numero de emergencias: 555-VET-EMER
+2. Sera atendido por nuestro servicio de guardia en un plazo maximo de
+   5 minutos.
+3. El veterinario de guardia evaluara la situacion por telefono y le
+   indicara si debe acudir a la clinica o a un centro de referencia.
+4. Si debe acudir a la clinica, el equipo de guardia estara preparado
+   para recibirlo en un tiempo maximo de 20 minutos.
+5. Las emergencias fuera de horario tienen un recargo del 50% sobre la
+   tarifa regular de consulta.
+
+Equipo de guardia:
+- Un medico veterinario de guardia presencial o localizable
+- Un auxiliar veterinario disponible
+- Acceso completo a quirofano, laboratorio e imagenologia
+
+En caso de que la emergencia requiera atencion especializada no disponible
+en nuestra clinica, coordinaremos el traslado al centro de referencia mas
+cercano.
+
+===============================================================================
+6. NUMEROS DE CONTACTO DE EMERGENCIA
+===============================================================================
+
+Clinica Veterinaria PetCare
+- Linea de emergencias 24h:         555-VET-EMER
+- Recepcion (horario regular):      555-VET-0001
+- WhatsApp de emergencias:          555-VET-EMER
+
+Centros de referencia asociados:
+- Hospital Veterinario Central:     555-HVC-0001
+- Centro de Especialidades
+  Veterinarias del Sur:             555-CEV-0002
+- Laboratorio de Urgencias
+  Toxicologicas:                    555-TOX-0001
+
+Otros numeros utiles:
+- Centro de Control de
+  Intoxicaciones Animal:            555-INT-0001
+- Proteccion Animal Municipal:      555-PAM-0001
+
+===============================================================================
+NOTA IMPORTANTE: Este documento es una guia de referencia. Ante cualquier
+duda sobre la salud de su mascota, contacte siempre con un profesional
+veterinario. La informacion aqui contenida no sustituye la valoracion
+clinica presencial.
+===============================================================================
+Clinica Veterinaria PetCare - Comprometidos con la salud de su mascota.

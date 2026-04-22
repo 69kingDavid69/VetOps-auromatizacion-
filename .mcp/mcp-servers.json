@@ -1,0 +1,114 @@
+{
+  "mcpServers": {
+    "vetops-ai-service": {
+      "type": "http",
+      "url": "http://localhost:8080",
+      "description": "VetOps AI Microservice - Classification and RAG endpoints",
+      "tools": [
+        {
+          "name": "classify_message",
+          "description": "Classify a veterinary clinic message into triage categories (URGENCIA, AGENDAMIENTO, CONSULTA, SEGUIMIENTO, ADMINISTRATIVA) with priority levels",
+          "endpoint": "/classify",
+          "method": "POST",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "user_id": { "type": "string", "description": "Unique user identifier" },
+              "channel": { "type": "string", "enum": ["telegram", "email", "webhook"], "description": "Communication channel" },
+              "message": { "type": "string", "description": "Message text to classify" },
+              "timestamp": { "type": "string", "description": "ISO-8601 timestamp" }
+            },
+            "required": ["user_id", "channel", "message", "timestamp"]
+          }
+        },
+        {
+          "name": "rag_query",
+          "description": "Query the veterinary clinic knowledge base using RAG. Returns answers grounded in clinic documents (protocols, pricing, FAQ, policies)",
+          "endpoint": "/rag",
+          "method": "POST",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "user_id": { "type": "string", "description": "Unique user identifier" },
+              "message": { "type": "string", "description": "Question to answer" },
+              "channel": { "type": "string", "description": "Origin channel (optional)" }
+            },
+            "required": ["user_id", "message"]
+          }
+        },
+        {
+          "name": "get_metrics",
+          "description": "Get operational metrics: messages per channel, classification distribution, escalation rate, estimated LLM cost",
+          "endpoint": "/metrics",
+          "method": "GET",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ]
+    },
+    "vetops-n8n": {
+      "type": "http",
+      "url": "http://localhost:5678",
+      "description": "n8n Workflow Orchestrator - Manages multi-channel communication workflows",
+      "auth": {
+        "type": "basic",
+        "username": "${N8N_BASIC_AUTH_USER}",
+        "password": "${N8N_BASIC_AUTH_PASSWORD}"
+      },
+      "tools": [
+        {
+          "name": "trigger_webhook",
+          "description": "Send a message through the n8n webhook endpoint to trigger the full processing pipeline",
+          "endpoint": "/webhook/vetops",
+          "method": "POST",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "user_id": { "type": "string" },
+              "channel": { "type": "string" },
+              "message": { "type": "string" },
+              "timestamp": { "type": "string" }
+            },
+            "required": ["user_id", "message"]
+          }
+        }
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropic-ai/mcp-server-filesystem",
+        "./backend",
+        "./frontend",
+        "./n8n",
+        "./docker"
+      ],
+      "description": "File system access for project directories"
+    },
+    "docker": {
+      "command": "docker",
+      "args": ["compose", "-f", "./docker/docker-compose.yml"],
+      "description": "Docker Compose management for the VetOps stack",
+      "tools": [
+        {
+          "name": "docker_up",
+          "description": "Start all VetOps services",
+          "command": "docker compose -f ./docker/docker-compose.yml up -d"
+        },
+        {
+          "name": "docker_down",
+          "description": "Stop all VetOps services",
+          "command": "docker compose -f ./docker/docker-compose.yml down"
+        },
+        {
+          "name": "docker_logs",
+          "description": "View logs for a specific service",
+          "command": "docker compose -f ./docker/docker-compose.yml logs"
+        }
+      ]
+    }
+  }
+}
