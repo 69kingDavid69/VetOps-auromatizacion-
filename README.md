@@ -1,347 +1,206 @@
 # VetOps - Intelligent Operations Center
 
-Production-ready multi-channel communication system for a veterinary clinic. Processes messages from Telegram, Email, and Webhooks; performs automatic triage using an LLM; answers queries via RAG; and executes actions based on classification.
+VetOps is a production-style, multi-channel communication platform for a veterinary clinic. It receives messages from Telegram, email, and webhooks, classifies urgency with an LLM, answers common questions with RAG, and exposes live operational metrics in a dashboard.
 
-## Architecture
+## What You Get
+
+- `n8n` orchestration for message intake and routing
+- FastAPI AI microservice (`/classify`, `/rag`, `/metrics`, `/health`)
+- ChromaDB for vector storage and Redis for conversation memory
+- React dashboard for real-time visibility
+- Optional Cloudflare tunnel for public webhook access
+
+## Architecture at a Glance
 
 ```
-                    ┌─────────────────────────────────────────────┐
-                    │              CLOUDFLARE TUNNEL               │
-                    │         (Public URL → localhost)             │
-                    └──────────────────┬──────────────────────────┘
-                                       │
-                    ┌──────────────────▼──────────────────────────┐
-                    │                  n8n                         │
-                    │           (Workflow Orchestrator)            │
-                    │                                              │
-                    │  Telegram ─┐                                 │
-                    │  Email    ─┼─► Normalize ─► Classify ─► Route│
-                    │  Webhook  ─┘                    │            │
-                    └─────────────────────────────────┼────────────┘
-                                                      │
-                    ┌─────────────────────────────────▼────────────┐
-                    │         FastAPI AI Microservice               │
-                    │         (LangChain + DeepSeek)                │
-                    │                                               │
-                    │  POST /classify  → Triage classification      │
-                    │  POST /rag       → RAG-powered Q&A            │
-                    │  GET  /metrics   → Dashboard metrics          │
-                    │                                               │
-                    │  ┌────────┐  ┌────────┐  ┌──────────────┐   │
-                    │  │ChromaDB│  │ Redis  │  │  HuggingFace │   │
-                    │  │(Vector)│  │(Memory)│  │ (Embeddings) │   │
-                    │  └────────┘  └────────┘  └──────────────┘   │
-                    └──────────────────────────────────────────────┘
-                                       │
-                    ┌──────────────────▼──────────────────────────┐
-                    │            React Dashboard                   │
-                    │     (Real-time metrics & test panel)         │
-                    └─────────────────────────────────────────────┘
+Telegram / Email / Webhooks
+            |
+            v
+          n8n (orchestration)
+            |
+            v
+   FastAPI AI Service (classification + RAG)
+      |                  |
+      v                  v
+   ChromaDB            Redis
+            |
+            v
+     React Dashboard
 ```
-
-## Tech Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Orchestrator | n8n (local + Cloudflare Tunnel) |
-| AI Service | FastAPI + LangChain |
-| LLM | DeepSeek API (deepseek-chat) |
-| Embeddings | HuggingFace sentence-transformers (all-MiniLM-L6-v2) |
-| Vector DB | ChromaDB |
-| Memory | Redis |
-| Frontend | React + Vite |
-| Tunnel | Cloudflare Tunnel (cloudflared) |
-| Containers | Docker Compose |
 
 ## Project Structure
 
 ```
 .
-├── backend/                    # FastAPI AI Microservice
-│   ├── main.py                 # Application entry point
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   ├── routers/
-│   │   ├── classify.py         # POST /classify
-│   │   ├── rag.py              # POST /rag
-│   │   ├── metrics.py          # GET /metrics
-│   │   └── health.py           # GET /health
-│   ├── services/
-│   │   ├── classifier.py       # LangChain + DeepSeek classification
-│   │   └── metrics_tracker.py  # Thread-safe metrics singleton
-│   ├── rag/
-│   │   ├── engine.py           # RAG engine with ChromaDB
-│   │   ├── rag_service.py      # Async RAG service
-│   │   └── documents_loader.py # Document loading utility
-│   ├── memory/
-│   │   ├── manager.py          # Redis conversation memory
-│   │   └── conversation_memory.py
-│   └── rag_documents/          # Knowledge base (4 documents)
-│       ├── protocolos_emergencia.txt    # Emergency protocols
-│       ├── precios_servicios.txt        # Service prices
-│       ├── preguntas_frecuentes.txt     # FAQs
-│       └── politicas_clinica.txt        # Clinic policies
-├── frontend/                   # React Dashboard
-│   ├── Dockerfile
-│   ├── package.json
-│   ├── vite.config.js
-│   └── src/
-│       ├── App.jsx
-│       └── components/
-│           ├── MetricsCards.jsx
-│           ├── ChannelChart.jsx
-│           ├── CategoryChart.jsx
-│           ├── PriorityBreakdown.jsx
-│           ├── CostPanel.jsx
-│           └── TestPanel.jsx
-├── n8n/
-│   └── workflow.json           # Complete n8n workflow (importable)
-├── docker/
-│   └── docker-compose.yml      # Full stack: n8n, AI, ChromaDB, Redis, Cloudflared, Frontend
-├── .mcp/
-│   └── mcp-servers.json        # MCP server configuration
-├── .env.example                # Environment variables template
-└── README.md
+|- backend/           # FastAPI AI service
+|- frontend/          # React dashboard
+|- n8n/               # Importable workflow JSON
+|- docker/            # Docker Compose stack
+`- README.md
 ```
 
-## Prerequisites
+## Quick Start (Recommended)
 
-- Docker and Docker Compose
-- A DeepSeek API key (https://platform.deepseek.com)
-- A Telegram Bot Token (via @BotFather)
-- A Cloudflare account with a tunnel configured
-- (Optional) Google Sheets API credentials for appointment storage
+Follow these steps in order for the fastest and cleanest setup.
 
-## Quick Start
+### 1) Prerequisites
 
-### 1. Clone and Configure Environment
+- Docker and Docker Compose installed
+- API credentials you plan to use (DeepSeek, Telegram, etc.)
 
-```bash
-cp .env.example .env
-```
+### 2) Environment Setup
 
-Edit `.env` and fill in your credentials:
+Create or update a root `.env` file with your own values.
+
+Minimum values to confirm before startup:
 
 ```env
-DEEPSEEK_API_KEY=sk-your-deepseek-key
-TELEGRAM_BOT_TOKEN=123456:ABC-DEF
-TELEGRAM_VET_CHAT_ID=-100123456789
-CLOUDFLARE_TUNNEL_TOKEN=your-tunnel-token
+DEEPSEEK_API_KEY=your_deepseek_key
+N8N_BASIC_AUTH_USER=admin
+N8N_BASIC_AUTH_PASSWORD=your_password
+N8N_WEBHOOK_URL=https://your-public-url-or-local-placeholder
+TELEGRAM_BOT_TOKEN=your_bot_token
+TELEGRAM_VET_CHAT_ID=your_chat_id
 ```
 
-### 2. Start with Docker Compose
+Notes:
+
+- `docker/docker-compose.yml` is executed from the `docker/` folder and reads env values from `../.env`.
+- If you are testing only locally, you can still run the stack without enabling external webhook traffic.
+
+### 3) Start the Full Stack
 
 ```bash
 cd docker
-docker compose --env-file ../.env up -d
+docker compose --env-file ../.env up -d --build
 ```
 
-This starts all 6 services:
-- **n8n** → http://localhost:5678
-- **AI Service** → http://localhost:8080
-- **ChromaDB** → http://localhost:8000
-- **Redis** → localhost:6379
-- **Frontend** → http://localhost:3000
-- **Cloudflared** → Exposes n8n to the internet
+This starts the main services:
 
-### 3. Verify Services
+- `n8n` -> http://localhost:5678
+- `ai-service` -> http://localhost:8080
+- `chromadb` -> http://localhost:8000
+- `redis` -> localhost:6379
+- `frontend` -> http://localhost:3000
+- `cloudflared` -> tunnel process (optional for public access)
+
+### 4) Verify Everything Is Healthy
 
 ```bash
-# Check AI service health
+docker compose --env-file ../.env ps
 curl http://localhost:8080/health
-
-# Check API docs
-open http://localhost:8080/docs
-
-# Open dashboard
-open http://localhost:3000
-
-# Open n8n
-open http://localhost:5678
+curl http://localhost:8080/metrics
 ```
 
-### 4. Import n8n Workflow
+Open the UIs:
 
-1. Open n8n at http://localhost:5678
-2. Go to **Workflows** → **Import from File**
-3. Select `n8n/workflow.json`
-4. Configure credentials:
-   - Telegram Bot credentials (Bot Token)
-   - Google Sheets credentials (if using appointments)
-   - Email IMAP credentials (if using email channel)
-5. Activate the workflow
+- AI docs: http://localhost:8080/docs
+- n8n: http://localhost:5678
+- Dashboard: http://localhost:3000
 
-## Cloudflare Tunnel Setup
+### 5) Import and Activate the Workflow in n8n
 
-### Create a Tunnel
+1. Open n8n at `http://localhost:5678`.
+2. Go to **Workflows** -> **Import from File**.
+3. Import `n8n/workflow.json`.
+4. Configure credentials (Telegram, email, Google Sheets if used).
+5. Activate the workflow.
 
-1. Log into [Cloudflare Zero Trust](https://one.dash.cloudflare.com/)
-2. Go to **Networks** → **Tunnels** → **Create a tunnel**
-3. Name it `vetops-tunnel`
-4. Copy the tunnel token
+## Docker Commands You Will Use Most
 
-### Configure the Tunnel
+Run these from the `docker/` directory.
 
-1. In the tunnel settings, add a **Public hostname**:
-   - Subdomain: `vetops` (or your choice)
-   - Domain: your Cloudflare domain
-   - Service: `http://n8n:5678`
-
-2. Add the token to your `.env`:
-```env
-CLOUDFLARE_TUNNEL_TOKEN=eyJhIjoiNjQ...your-token
-N8N_WEBHOOK_URL=https://vetops.yourdomain.com
-```
-
-3. Restart the stack:
-```bash
-docker compose --env-file ../.env up -d cloudflared n8n
-```
-
-### Configure Telegram Webhook
-
-Set the Telegram bot webhook to use your tunnel URL:
+### Start
 
 ```bash
-curl "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/setWebhook?url=https://vetops.yourdomain.com/webhook/telegram"
+docker compose --env-file ../.env up -d --build
 ```
 
-Now Telegram messages will flow through:
+### Check Status
+
+```bash
+docker compose --env-file ../.env ps
 ```
-Telegram → Cloudflare Tunnel → n8n → AI Service → Response
+
+### Follow Logs
+
+```bash
+docker compose --env-file ../.env logs -f ai-service n8n frontend
 ```
 
-## API Reference
+### Restart One Service
 
-### POST /classify
+```bash
+docker compose --env-file ../.env restart ai-service
+```
 
-Classify a veterinary clinic message.
+### Stop
+
+```bash
+docker compose --env-file ../.env down
+```
+
+### Clean Restart (remove volumes)
+
+```bash
+docker compose --env-file ../.env down -v
+docker compose --env-file ../.env up -d --build
+```
+
+## Smoke Tests (Service Validation)
+
+Use these quick checks after startup.
+
+### Health Check
+
+```bash
+curl http://localhost:8080/health
+```
+
+### Classification Endpoint
 
 ```bash
 curl -X POST http://localhost:8080/classify \
   -H "Content-Type: application/json" \
   -d '{
-    "user_id": "user-001",
+    "user_id": "test-user-001",
     "channel": "telegram",
     "message": "My dog ate chocolate 20 minutes ago and is vomiting",
-    "timestamp": "2026-04-17T10:30:00Z"
+    "timestamp": "2026-04-23T10:30:00Z"
   }'
 ```
 
-**Response:**
-```json
-{
-  "category": "URGENCY",
-  "priority": "HIGH",
-  "justification": "Possible chocolate intoxication with active symptoms (vomiting). Requires immediate veterinary attention."
-}
-```
-
-### POST /rag
-
-Query the knowledge base.
+### RAG Endpoint
 
 ```bash
 curl -X POST http://localhost:8080/rag \
   -H "Content-Type: application/json" \
   -d '{
-    "user_id": "user-001",
-    "message": "How much does the vaccination for my puppy cost?",
-    "channel": "webhook"
+    "user_id": "test-user-001",
+    "channel": "webhook",
+    "message": "How much does puppy vaccination cost?"
   }'
 ```
 
-**Response:**
-```json
-{
-  "answer": "At PetCare Veterinary Clinic, the puppy vaccination package includes...",
-  "sources": ["precios_servicios.txt"],
-  "confidence": 0.85
-}
-```
-
-### GET /metrics
+### Metrics Endpoint
 
 ```bash
 curl http://localhost:8080/metrics
 ```
 
-**Response:**
-```json
-{
-  "total_messages": 42,
-  "messages_per_channel": {
-    "telegram": 25,
-    "email": 10,
-    "webhook": 7
-  },
-  "classification_distribution": {
-    "URGENCY": 5,
-    "SCHEDULING": 12,
-    "CONSULTATION": 15,
-    "FOLLOW_UP": 6,
-    "ADMINISTRATIVE": 4
-  },
-  "priority_distribution": {
-    "HIGH": 5,
-    "MEDIUM": 18,
-    "LOW": 19
-  },
-  "escalation_rate": 11.9,
-  "total_rag_queries": 15,
-  "estimated_cost_usd": 0.000234,
-  "avg_confidence": 0.78
-}
-```
+## Local Development (Without Docker)
 
-### Webhook Endpoint (via n8n)
-
-```bash
-curl -X POST https://vetops.yourdomain.com/webhook/vetops \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "web-form-user",
-    "channel": "webhook",
-    "message": "I want to schedule an appointment to neuter my cat",
-    "timestamp": "2026-04-17T14:00:00Z"
-  }'
-```
-
-## Classification Categories
-
-| Category | Description | Action |
-|----------|-------------|--------|
-| URGENCY | Medical emergencies | Alert sent to vet via Telegram |
-| SCHEDULING | Appointment requests | Stored in Google Sheets |
-| CONSULTATION | General questions | Answered via RAG automatically |
-| FOLLOW_UP | Follow-up messages | Stored and confirmed |
-| ADMINISTRATIVE | Admin/billing queries | Predefined template response |
-
-## MCP Configuration
-
-The project includes MCP server configuration in `.mcp/mcp-servers.json` for integration with Claude Code and other MCP-compatible tools:
-
-- **vetops-ai-service**: Direct access to classify, RAG, and metrics endpoints
-- **vetops-n8n**: Webhook trigger for the full processing pipeline
-- **filesystem**: File system access to project directories
-
-## Development
-
-### Run Backend Locally (without Docker)
+### Backend
 
 ```bash
 cd backend
 pip install -r requirements.txt
-
-# Set environment variables
-export DEEPSEEK_API_KEY=your-key
+export DEEPSEEK_API_KEY=your_key
 export REDIS_URL=redis://localhost:6379/0
-
-# Start the service
 uvicorn main:app --host 0.0.0.0 --port 8080 --reload
 ```
 
-### Run Frontend Locally
+### Frontend
 
 ```bash
 cd frontend
@@ -349,37 +208,13 @@ npm install
 VITE_API_URL=http://localhost:8080 npm run dev
 ```
 
-### Add New RAG Documents
-
-1. Add `.txt` files to `backend/rag_documents/`
-2. Restart the AI service (documents are loaded on startup)
-
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| ChromaDB connection error | Check ChromaDB is running: `docker logs vetops-chromadb` |
-| Redis fallback warning | Redis container may not be ready; service uses in-memory fallback |
-| Cloudflare tunnel not connecting | Verify tunnel token, check `docker logs vetops-cloudflared` |
-| n8n webhook not receiving | Ensure `N8N_WEBHOOK_URL` matches your tunnel public URL |
-| Telegram bot not responding | Verify bot token and webhook URL registration |
-| RAG returns low confidence | Add more relevant documents to `rag_documents/` |
+- If `ai-service` is unhealthy, check logs with:
 
-## Environment Variables Reference
+```bash
+docker compose --env-file ../.env logs ai-service
+```
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `DEEPSEEK_API_KEY` | DeepSeek API key | Yes |
-| `DEEPSEEK_BASE_URL` | DeepSeek API base URL | No (default: https://api.deepseek.com) |
-| `DEEPSEEK_MODEL` | Model name | No (default: deepseek-chat) |
-| `REDIS_URL` | Redis connection URL | No (default: redis://redis:6379/0) |
-| `CLOUDFLARE_TUNNEL_TOKEN` | Cloudflare tunnel token | Yes (for public access) |
-| `TELEGRAM_BOT_TOKEN` | Telegram bot token | Yes (for Telegram channel) |
-| `TELEGRAM_VET_CHAT_ID` | Vet notification chat ID | Yes (for urgency alerts) |
-| `N8N_WEBHOOK_URL` | Public webhook URL via tunnel | Yes |
-| `N8N_BASIC_AUTH_USER` | n8n admin username | No (default: admin) |
-| `N8N_BASIC_AUTH_PASSWORD` | n8n admin password | Yes |
-| `GOOGLE_SHEETS_ID` | Google Sheet for appointments | No |
-| `IMAP_HOST` | Email server hostname | No |
-| `IMAP_USER` | Email account | No |
-| `IMAP_PASSWORD` | Email password | No |
+- If `n8n` cannot receive webhooks, verify `N8N_WEBHOOK_URL` points to a reachable public URL.
+- If RAG answers have low quality, add more relevant `.txt` files to `backend/rag_documents/` and restart `ai-service`.
